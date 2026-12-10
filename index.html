@@ -489,6 +489,29 @@
       height: 340px;
       object-fit: cover;
     }
+
+    /* 3D Golf Item Showcase */
+    .showcase-box {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 32px;
+    }
+    @media (min-width: 820px) {
+      .showcase-box { grid-template-columns: 1fr 1fr; }
+    }
+    model-viewer#caddy-3d-viewer {
+      width: 100%;
+      height: 380px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 50% 35%, #ffffff 0%, #e6ebf2 100%);
+      display: block;
+    }
     .map-box-footer {
       padding: 14px 18px;
       font-size: 0.88rem;
@@ -902,9 +925,38 @@
   <section id="gallery">
     <div class="container">
       <div class="section-header">
-        <div class="section-eyebrow">STORE GALLERY</div>
+        <div class="section-eyebrow">STORE GALLERY &amp; 3D SHOWCASE</div>
         <h2 class="section-title">매장 &amp; 추천 컬렉션 둘러보기</h2>
         <p class="section-desc">실제 와이드앵글 광주진월점 매장 내부와 추천 아이템을 확인해 보세요. (사진 클릭 시 확대됩니다)</p>
+      </div>
+
+      <!-- Interactive 3D Golf Item Showcase -->
+      <div class="showcase-box">
+        <div>
+          <model-viewer
+            id="caddy-3d-viewer"
+            src="assets/golf_caddy_bag.glb"
+            alt="와이드앵글 HORN DEER 캐디백 3D 쇼케이스"
+            auto-rotate
+            camera-controls
+            touch-action="pan-y"
+            shadow-intensity="1"
+            exposure="1.05"
+            camera-orbit="35deg 75deg 2.9m"
+            camera-target="0m 0.72m 0m">
+          </model-viewer>
+        </div>
+        <div>
+          <span class="badge highlight" style="color:#fff;margin-bottom:12px;">3D 인터랙티브 쇼케이스</span>
+          <h3 style="font-size:1.45rem;font-weight:800;margin-bottom:10px;color:var(--navy);">와이드앵글 HORN DEER 캐디백</h3>
+          <p style="color:var(--muted);margin-bottom:18px;">
+            매장 진열 제품을 3D 모델로 구현했습니다. 스마트폰이나 마우스로 <strong>360° 회전·확대</strong>하며 딥 포레스트 그린 바디와 아이보리 후드 디테일을 미리 살펴보세요.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a href="tel:0626516140" class="btn btn-primary">📞 재고·가격 전화 문의</a>
+            <span class="btn btn-outline" style="cursor:default;">👆 드래그 360° 회전 · 확대</span>
+          </div>
+        </div>
       </div>
 
       <div class="filter-tabs">
