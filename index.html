@@ -1007,12 +1007,22 @@
           </div>
           <div class="info-row">
             <div class="info-label">주차 안내</div>
-            <div class="info-value">매장 전용/인근 넓은 주차장 완비</div>
+            <div class="info-value">
+              <div><strong>매장 뒤편 넓은 공터 (서문대로 785-3 앞 공터)</strong></div>
+              <div style="margin-top:6px;">
+                내비 검색: <span id="parking-address" style="color:var(--navy);font-weight:800;">전남광주통합특별시 남구 서문대로 785-3</span>
+                <button class="copy-btn" id="copy-parking-btn">주차장 주소 복사</button>
+              </div>
+              <div style="font-size:0.84rem;color:var(--muted);margin-top:4px;">
+                (지번: 주월동 398-63 앞 공터 · 서문대로 785와 787 사이 도로로 진입)
+              </div>
+            </div>
           </div>
 
           <div class="map-actions">
-            <a href="https://map.naver.com/p/search/%EC%99%80%EC%9D%B4%EB%93%9C%EC%95%B5%EA%B8%80%20%EA%B4%91%EC%A3%BC%EC%A7%84%EC%9B%94%EC%A0%90" target="_blank" rel="noopener" class="btn btn-primary">네이버 지도로 길찾기</a>
-            <a href="https://map.kakao.com/?q=%EA%B4%91%EC%A3%BC%20%EB%82%A8%EA%B5%AC%20%EC%84%9C%EB%AC%B8%EB%8C%80%EB%A1%9C%20783" target="_blank" rel="noopener" class="btn btn-dark">카카오맵으로 보기</a>
+            <a href="https://map.naver.com/p/search/%EC%99%80%EC%9D%B4%EB%93%9C%EC%95%B5%EA%B8%80%20%EA%B4%91%EC%A3%BC%EC%A7%84%EC%9B%94%EC%A0%90" target="_blank" rel="noopener" class="btn btn-primary">매장 네이버 지도</a>
+            <a href="https://map.naver.com/p/search/%EC%84%9C%EB%AC%B8%EB%8C%80%EB%A1%9C%20785-3" target="_blank" rel="noopener" class="btn btn-dark">🅿️ 주차장 네이버 지도</a>
+            <a href="https://map.kakao.com/?q=%EA%B4%91%EC%A3%BC%20%EB%82%A8%EA%B5%AC%20%EC%84%9C%EB%AC%B8%EB%8C%80%EB%A1%9C%20783" target="_blank" rel="noopener" class="btn btn-outline">카카오맵</a>
             <a href="tel:0626516140" class="btn btn-outline">전화 걸기</a>
           </div>
         </div>
@@ -1028,17 +1038,17 @@
           <model-viewer
             id="store-3d-viewer"
             src="assets/store_miniature.glb"
-            alt="와이드앵글 광주진월점 서문대로 783 매장 및 넓은 주차장 3D 미니어처"
+            alt="와이드앵글 광주진월점 서문대로 783 매장 및 뒤편 785-3 공터 주차장 3D 미니어처"
             auto-rotate
             camera-controls
             touch-action="pan-y"
             shadow-intensity="1"
             exposure="1.05"
-            camera-orbit="38deg 62deg 13.5m">
+            camera-orbit="35deg 58deg 16m">
           </model-viewer>
           <img id="static-map-img" src="assets/map-area.jpg" alt="광주 남구 서문대로 783 일대 위치 안내" style="display:none;" />
           <div class="map-box-footer">
-            <strong>서문대로 783</strong> · 매장 바로 옆 넓은 주차장 진입로를 3D 미니어처로 미리 확인해 보세요.
+            <strong>서문대로 783(매장) · 785-3 앞 공터(주차장)</strong> · 3D 미니어처를 돌려 매장 뒤편 주차장 진입로를 미리 확인하세요.
           </div>
         </div>
       </div>
@@ -1128,7 +1138,16 @@
       try {
         await navigator.clipboard.writeText(addr);
       } catch (_) {}
-      showToast('주소가 복사되었습니다!');
+      showToast('매장 주소가 복사되었습니다!');
+    });
+
+    const copyParkingBtn = document.getElementById('copy-parking-btn');
+    copyParkingBtn.addEventListener('click', async () => {
+      const addr = document.getElementById('parking-address').textContent;
+      try {
+        await navigator.clipboard.writeText(addr);
+      } catch (_) {}
+      showToast('주차장 주소(서문대로 785-3)가 복사되었습니다!');
     });
 
     // 3D Miniature / Static Map Tab Toggle
