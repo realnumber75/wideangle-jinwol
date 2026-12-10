@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
   <style>
     :root {
       --bg: #ffffff;
@@ -444,9 +445,48 @@
       display: flex;
       flex-direction: column;
     }
+    .map-box-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
+    }
+    .map-tab-group {
+      display: flex;
+      gap: 6px;
+    }
+    .map-tab-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .map-tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .map-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    model-viewer#store-3d-viewer {
+      width: 100%;
+      height: 340px;
+      background: linear-gradient(180deg, #eef2f7 0%, #dde5ef 100%);
+      display: block;
+    }
     .map-box img {
       width: 100%;
-      height: 280px;
+      height: 340px;
       object-fit: cover;
     }
     .map-box-footer {
@@ -978,9 +1018,27 @@
         </div>
 
         <div class="map-box">
-          <img src="assets/map-area.jpg" alt="광주 남구 서문대로 783 일대 위치 안내" />
+          <div class="map-box-tabs">
+            <div class="map-tab-group">
+              <button type="button" class="map-tab-btn active" id="tab-3d-btn">🧊 3D 매장·주차장 미니어처</button>
+              <button type="button" class="map-tab-btn" id="tab-map-btn">🗺️ 주변 약도</button>
+            </div>
+            <span class="map-hint" id="map-hint-text">드래그 360° 회전 · 확대</span>
+          </div>
+          <model-viewer
+            id="store-3d-viewer"
+            src="assets/store_miniature.glb"
+            alt="와이드앵글 광주진월점 서문대로 783 매장 및 넓은 주차장 3D 미니어처"
+            auto-rotate
+            camera-controls
+            touch-action="pan-y"
+            shadow-intensity="1"
+            exposure="1.05"
+            camera-orbit="38deg 62deg 13.5m">
+          </model-viewer>
+          <img id="static-map-img" src="assets/map-area.jpg" alt="광주 남구 서문대로 783 일대 위치 안내" style="display:none;" />
           <div class="map-box-footer">
-            <strong>서문대로 783</strong> · 넓은 주차장이 마련되어 있어 차량으로 편리하게 방문하실 수 있습니다.
+            <strong>서문대로 783</strong> · 매장 바로 옆 넓은 주차장 진입로를 3D 미니어처로 미리 확인해 보세요.
           </div>
         </div>
       </div>
@@ -1071,6 +1129,28 @@
         await navigator.clipboard.writeText(addr);
       } catch (_) {}
       showToast('주소가 복사되었습니다!');
+    });
+
+    // 3D Miniature / Static Map Tab Toggle
+    const tab3dBtn = document.getElementById('tab-3d-btn');
+    const tabMapBtn = document.getElementById('tab-map-btn');
+    const viewer3d = document.getElementById('store-3d-viewer');
+    const staticMapImg = document.getElementById('static-map-img');
+    const mapHintText = document.getElementById('map-hint-text');
+
+    tab3dBtn.addEventListener('click', () => {
+      tab3dBtn.classList.add('active');
+      tabMapBtn.classList.remove('active');
+      viewer3d.style.display = 'block';
+      staticMapImg.style.display = 'none';
+      mapHintText.textContent = '드래그 360° 회전 · 확대';
+    });
+    tabMapBtn.addEventListener('click', () => {
+      tabMapBtn.classList.add('active');
+      tab3dBtn.classList.remove('active');
+      viewer3d.style.display = 'none';
+      staticMapImg.style.display = 'block';
+      mapHintText.textContent = '서문대로 783 일대';
     });
 
     // Weekly Rounding Look Upload & Storage
